@@ -1,11 +1,11 @@
 import { ApiError } from "@/utils";
-import { InsertAgrochemical, InsertAgrochemicalCategory } from "../types/agrochemical.types";
-import { agrochemicalRepository, IAgrochemical } from "./agrochemicalRepository";
+import { agrochemicalRepository, IAgrochemicalRepository } from "./index";
+import { InsertAgrochemical, InsertAgrochemicalCategory } from "../types";
 
 export class AgrochemicalService {
 
     constructor(
-        private agrochemicalRepository: IAgrochemical
+        private agrochemicalRepository: IAgrochemicalRepository
     ) { }
 
     async getAllAgrochemicals() {
@@ -15,7 +15,7 @@ export class AgrochemicalService {
     }
 
     async createAgrochemical(data: InsertAgrochemical) {
-        await this.findAgrochemicalById(data.category_id);
+        await this.findCategoryById(data.category_id);
         return await this.agrochemicalRepository.create(data);
     }
 
@@ -27,15 +27,15 @@ export class AgrochemicalService {
 
     //Categories
 
-    async getAllAgrochemicalCategories() {
+    async getAllCategories() {
         return await this.agrochemicalRepository.findAllCategories();
     }
 
-    async createAgrochemicalCategory(data: InsertAgrochemicalCategory) {
+    async createCategory(data: InsertAgrochemicalCategory) {
         return await this.agrochemicalRepository.createCategory(data);
     }
 
-    async findAgrochemicalCategory(id: number) {
+    async findCategoryById(id: number) {
         const category = await this.agrochemicalRepository.findCategoryById(id);
         if (!category) throw ApiError.notFound("Categoria de Agroquimico no obtenida.");
         return category;
