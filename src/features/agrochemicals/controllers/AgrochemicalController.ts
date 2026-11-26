@@ -22,21 +22,20 @@ export class AgrochemicalController {
 
 
     //Categories
-
     static getAllAgrochemicalCategories = async (req: Request, res: Response) => {
-        const agrochemicalCategories = await agrochemicalService.getAllAgrochemicalCategories();
+        const agrochemicalCategories = await agrochemicalService.getAllCategories();
         return sendSuccess(res, agrochemicalCategories, 'Categorias obtenidas con exito.');
     }
 
     static createAgrochemicalCategory = async (req: Request, res: Response) => {
-        await agrochemicalService.createAgrochemicalCategory(req.body);
+        await agrochemicalService.createCategory(req.body);
         return sendCreated(res, {}, 'Categoria de Agroquimico creada con exito.');
     }
 
     static findAgrochemicalCategory = async (req: Request<{ id: string }>, res: Response) => {
         const { id } = req.params;
-        const category = await agrochemicalService.findAgrochemicalCategory(Number(id));
-        return sendSuccess(res,category,'Categoria de Agroquimico obtenida con exito.');
+        const category = await agrochemicalService.findCategoryById(Number(id));
+        return sendSuccess(res, category, 'Categoria de Agroquimico obtenida con exito.');
     }
 
 }

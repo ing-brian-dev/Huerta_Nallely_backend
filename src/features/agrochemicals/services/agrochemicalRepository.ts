@@ -1,7 +1,7 @@
 import { Agrochemical, AgrochemicalCategory } from "@/db/schemas";
 import { InsertAgrochemical, InsertAgrochemicalCategory, SelectAgrochemical, SelectAgrochemicalCategory } from "../types/agrochemical.types";
 
-export interface IAgrochemical {
+export interface IAgrochemicalRepository {
     findAll(): Promise<SelectAgrochemical[]>;
     create(data: InsertAgrochemical): Promise<void>;
     findById(id: number): Promise<SelectAgrochemical>
@@ -12,7 +12,7 @@ export interface IAgrochemical {
     findCategoryById(id: number): Promise<SelectAgrochemicalCategory>;
 }
 
-export class AgrochemicalRepository implements IAgrochemical {
+export class AgrochemicalRepository implements IAgrochemicalRepository {
 
     async findAll() {
         return await Agrochemical.findAll();

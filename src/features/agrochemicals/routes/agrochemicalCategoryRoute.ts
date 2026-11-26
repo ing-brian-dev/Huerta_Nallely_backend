@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { AgrochemicalController } from "../controllers/AgrochemicalController";
-import { validateRequest } from "@/middlewares";
-import { validateAgrochemicalCategoryInput } from "../middlewares/validateAgrochemicalCategoryInput";
 import { param } from "express-validator";
+import { validateRequest } from "@/middlewares";
+import { validateAgrochemicalCategoryInput } from "../middlewares";
+import { AgrochemicalController } from "../controllers";
 
 export const agrochemicalCategoryRoute = Router();
 
