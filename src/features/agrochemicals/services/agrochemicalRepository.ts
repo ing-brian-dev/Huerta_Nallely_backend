@@ -1,21 +1,29 @@
-import { Agrochemical, AgrochemicalCategory } from "@/db/schemas";
-import { InsertAgrochemical, InsertAgrochemicalCategory, SelectAgrochemical, SelectAgrochemicalCategory } from "../types/agrochemical.types";
+import { Agrochemical, AgrochemicalCategory, UnitOfMeasurement } from "@/db/schemas";
+import { InsertAgrochemical, InsertAgrochemicalCategory, SelectAgrochemical, SelectAgrochemicalCategory } from "../types";
 
 export interface IAgrochemicalRepository {
     findAll(): Promise<SelectAgrochemical[]>;
     create(data: InsertAgrochemical): Promise<void>;
-    findById(id: number): Promise<SelectAgrochemical>
-
-    //Categories
-    findAllCategories(): Promise<SelectAgrochemicalCategory[]>;
-    createCategory(data: InsertAgrochemicalCategory): Promise<void>;
-    findCategoryById(id: number): Promise<SelectAgrochemicalCategory>;
+    findById(id: number): Promise<SelectAgrochemical>;
+    updateById(id: number, agrochemical: InsertAgrochemical): Promise<void>;
 }
 
 export class AgrochemicalRepository implements IAgrochemicalRepository {
 
     async findAll() {
-        return await Agrochemical.findAll();
+        return await Agrochemical.findAll({
+            include: [
+                {
+                    model: AgrochemicalCategory,
+                    attributes: ["id", "name"],
+                },
+                {
+                    model: UnitOfMeasurement,
+                    attributes: ["id", "name"],
+                },
+            ],
+            order: [["createdAt", "DESC"]],
+        });
     }
 
     async create(data: InsertAgrochemical) {
@@ -26,17 +34,11 @@ export class AgrochemicalRepository implements IAgrochemicalRepository {
         return await Agrochemical.findByPk(id);
     }
 
-    //Categories
-    async findAllCategories() {
-        return await AgrochemicalCategory.findAll();
-    }
-
-    async createCategory(data: InsertAgrochemicalCategory) {
-        await AgrochemicalCategory.create(data);
-    }
-
-    async findCategoryById(id: number) {
-        return await AgrochemicalCategory.findByPk(id);
+    async updateById(id: number, agrochemical: InsertAgrochemical) {
+        await Agrochemical.update(agrochemical, {
+            where: { id }
+        });
+        return;
     }
 
 }

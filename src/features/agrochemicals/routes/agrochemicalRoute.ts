@@ -2,7 +2,7 @@ import { Router } from "express";
 import { param } from "express-validator";
 import { validateRequest } from "@/middlewares";
 import { AgrochemicalController } from "../controllers";
-import { validateAgrochemicalCategoryInput, validateAgrochemicalInput } from "../middlewares";
+import { validateAgrochemicalInput } from "../middlewares";
 
 export const agrochemicalRoute = Router();
 
@@ -26,19 +26,9 @@ agrochemicalRoute.get('/:id',
     AgrochemicalController.findAgrochemicalById
 );
 
-//Categories
-agrochemicalRoute.post('/categories',
-    validateAgrochemicalCategoryInput,
-    validateRequest,
-    AgrochemicalController.createAgrochemicalCategory
-);
-
-agrochemicalRoute.get('/categories/',
-    AgrochemicalController.getAllAgrochemicalCategories
-);
-
-agrochemicalRoute.get('/categories/:id',
+agrochemicalRoute.put('/:id',
     validateId,
+    validateAgrochemicalInput,
     validateRequest,
-    AgrochemicalController.findAgrochemicalCategory
-);
+    AgrochemicalController.updateAgrochemicalById
+)
