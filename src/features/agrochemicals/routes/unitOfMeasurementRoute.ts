@@ -24,4 +24,11 @@ unitOfMeasurementRoute.get('/:id',
     validId,
     validateRequest,
     UnitOfMeasurementController.getUnitOfMeasurementById
-)
+);
+
+unitOfMeasurementRoute.put('/:id',
+    validId,
+    validateUnitOfMeasurement,
+    validateRequest,
+    UnitOfMeasurementController.updateUnitOfMeasurementById
+);

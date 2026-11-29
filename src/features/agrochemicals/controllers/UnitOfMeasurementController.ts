@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { unitOfMeasurementService } from "../services";
-import { sendCreated, sendSuccess } from "@/utils";
+import { sendCreated, sendSuccess, sendUpdated } from "@/utils";
 
 export class UnitOfMeasurementController {
 
@@ -18,5 +18,11 @@ export class UnitOfMeasurementController {
         const { id } = req.params;
         const unitOfMeasurement = await unitOfMeasurementService.getUnitOfMeasurementById(Number(id));
         sendSuccess(res, unitOfMeasurement, "Unidad de Medida obtenida correctamente!");
+    }
+
+    static updateUnitOfMeasurementById = async (req: Request<{ id: string }>, res: Response) => {
+        const { id } = req.params;
+        await unitOfMeasurementService.updateUnitOfMeasurement(Number(id), req.body);
+        sendUpdated(res,{}, "Unidad de Medida Actualizada correctamente!");
     }
 }

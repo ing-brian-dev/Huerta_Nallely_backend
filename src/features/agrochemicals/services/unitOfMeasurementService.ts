@@ -2,7 +2,6 @@ import { ApiError } from "@/utils";
 import { InserUnitOfMeasurement } from "../types";
 import { IUnitOfMeasurementRepository, unitOfMeasurementRepository } from "./index";
 
-
 export class UnitOfMeasurementService {
 
     constructor(
@@ -23,6 +22,11 @@ export class UnitOfMeasurementService {
         const unitOfMeasurement = await this.unitOfMeasurementRepository.findById(id);
         if (!unitOfMeasurement) throw ApiError.notFound("Unidad de medida no encontrada");
         return unitOfMeasurement;
+    }
+
+    async updateUnitOfMeasurement(id: number, unitOfMeasurement: InserUnitOfMeasurement) {
+        await this.getUnitOfMeasurementById(id);
+        await this.unitOfMeasurementRepository.updateById(id, unitOfMeasurement);
     }
 }
 
