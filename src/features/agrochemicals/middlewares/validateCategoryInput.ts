@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import { body } from 'express-validator';
 
-export const validateAgrochemicalCategoryInput = async (req: Request, response: Response, next: NextFunction) => {
+export const validateCategoryInput = async (req: Request, response: Response, next: NextFunction) => {
     await body("name")
         .trim()
         .notEmpty()

@@ -14,7 +14,7 @@ import {
     productRoute,
     orchardCropRoute,
     agrochemicalRoute,
-    agrochemicalCategoryRoute,
+    categoryRoute,
     unitOfMeasurementRoute,
 } from "@/routes";
 
@@ -36,7 +36,7 @@ app.use("/api/v1/products", productRoute);
 app.use("/api/v1/orchards", orchardRoute);
 app.use("/api/v1/orchard-crops", orchardCropRoute);
 app.use("/api/v1/agrochemicals", agrochemicalRoute);
-app.use("/api/v1/agrochemical-categories", agrochemicalCategoryRoute);
+app.use("/api/v1/agrochemical-categories", categoryRoute);
 app.use("/api/v1/unit-of-measurements", unitOfMeasurementRoute);
 
 app.use(notFoundHandler);

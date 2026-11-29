@@ -1,3 +1,3 @@
 export { validateAgrochemicalInput } from './validateAgrochemicalInput';
-export { validateAgrochemicalCategoryInput } from './validateAgrochemicalCategoryInput';
+export { validateCategoryInput } from './validateCategoryInput';
 export { validateUnitOfMeasurement } from './validateUnitOfMeasurementInput';
