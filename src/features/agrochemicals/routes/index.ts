@@ -1,3 +1,3 @@
 export { agrochemicalRoute } from './agrochemicalRoute';
-export { agrochemicalCategoryRoute } from './agrochemicalCategoryRoute';
+export { categoryRoute } from './categoryRoute';
 export { unitOfMeasurementRoute } from './unitOfMeasurementRoute';
